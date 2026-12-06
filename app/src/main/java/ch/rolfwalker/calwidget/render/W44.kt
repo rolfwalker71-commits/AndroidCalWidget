@@ -194,7 +194,7 @@ internal fun draw44d(d: Dc, s: Snap) {
     }
     val y0 = 64f
     val rowH = (d.h - y0 - 10f) / weeks.size
-    val maxChips = ((rowH - 3f - 16f - 2f - 2f) / 12.5f).toInt().coerceIn(1, 5)
+    val maxChips = ((rowH - 3f - 16f - 2f - 2f) / 13.5f).toInt().coerceIn(1, 5)
     weeks.forEachIndexed { r, week ->
         val ry = y0 + r * rowH
         d.line(left, ry, d.w - 8f, ry, p.line)
@@ -214,11 +214,11 @@ internal fun draw44d(d: Dc, s: Snap) {
             for (o in evs.take(chips)) {
                 var col = d.calColor(o)
                 if (other) col = withAlpha(col, 140)
-                d.rr(x + 1f, cy, x + cw - 1f, cy + 11f, 3f, col)
-                d.text(o.title, x + 4f, cy, 8.5f, p.bgSolid, 500, lh = 11f, maxW = cw - 8f)
-                cy += 12.5f
+                d.rr(x + 1f, cy, x + cw - 1f, cy + 12f, 3f, col)
+                d.text(o.title, x + 4f, cy, 8.5f, p.bgSolid, 500, lh = 12f, maxW = cw - 8f)
+                cy += 13.5f
             }
-            if (evs.size > chips && maxChips >= 2) d.text("+${evs.size - chips}", x + 4f, cy, 8.5f, p.mute, 400, lh = 11f)
+            if (evs.size > chips && maxChips >= 2) d.text("+${evs.size - chips}", x + 4f, cy, 8.5f, p.mute, 400, lh = 12f)
         }
     }
 }

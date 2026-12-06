@@ -13,7 +13,7 @@ internal fun draw22a(d: Dc, s: Snap) {
     d.card()
     d.text(Fmt.WD_LONG[Fmt.dow(s.today)].uppercase(), 16f, 14f, 12f, p.red, 600, lh = 12f, ls = 0.09f)
     val big = 64f * k
-    d.text(s.today.dayOfMonth.toString(), 14f, 30f, big, p.fg, 400, lh = big, ls = -0.045f)
+    d.text(s.today.dayOfMonth.toString(), 14f, 30f, big, p.fg, 700, lh = big, ls = -0.045f)
     val list = s.upcoming()
     val n = minOf(list.size, ((d.h - 12f - (30f + big + 4f) + 4f) / 20f).toInt().coerceIn(0, 3))
     if (n == 0) {
@@ -32,15 +32,17 @@ internal fun draw22b(d: Dc, s: Snap) {
     val p = d.pal
     val k = k(d)
     d.card(withAlpha(p.acc, p.alpha))
-    d.text(Fmt.MONTHS[s.today.monthValue - 1], 16f, 16f, 14f, p.onAcc, 500, lh = 14f, maxW = d.w - 90f)
     val pill = "KW ${Fmt.kw(s.today)}"
     val pw = d.textW(pill, 11f, 500) + 16f
+    val room = d.w - 16f - pw - 8f - 16f
+    val month = Fmt.MONTHS[s.today.monthValue - 1].let { if (d.textW(it, 14f, 500) <= room) it else Fmt.MON_SHORT[s.today.monthValue - 1] }
+    d.text(month, 16f, 16f, 14f, p.onAcc, 500, lh = 14f, maxW = room)
     d.rr(d.w - 16f - pw, 13.5f, d.w - 16f, 32.5f, 9.5f, withAlpha(p.onAcc, 46))
     d.text(pill, d.w - 16f - pw / 2f, 13.5f, 11f, p.onAcc, 500, lh = 19f, align = Paint.Align.CENTER)
     val subTop = d.h - 14f - 16f
     d.text(Fmt.WD_LONG[Fmt.dow(s.today)], 16f, subTop, 16f, p.onAcc, 500, lh = 16f)
     val big = 92f * k
-    d.text(s.today.dayOfMonth.toString(), 12f, subTop - 8f - big * 0.82f, big, p.onAcc, 300, lh = big * 0.82f, ls = -0.06f)
+    d.text(s.today.dayOfMonth.toString(), 12f, subTop - 8f - big * 0.82f, big, p.onAcc, 700, lh = big * 0.82f, ls = -0.06f)
 }
 
 /** 2 × 2 C: compact month. */
@@ -64,9 +66,9 @@ internal fun draw22d(d: Dc, s: Snap) {
         d.text("Nichts mehr geplant", 16f, 40f, 13f, p.mute, lh = 16f, maxW = d.w - 32f)
         return
     }
-    d.text(Fmt.time(o.startMin), 16f, 31.5f, 36f, p.acc, 400, lh = 38f, ls = -0.02f)
-    val titleH = d.block(o.title, 16f, 71.5f, d.w - 32f, 14f, 500, p.fg, 2)
-    val metaY = 71.5f + titleH + 6f
+    d.text(Fmt.time(o.startMin), 16f, 25f, 36f, p.acc, 400, lh = 38f, ls = -0.02f)
+    val titleH = d.block(o.title, 16f, 63f, d.w - 32f, 14f, 500, p.fg, 2)
+    val metaY = 63f + titleH + 6f
     d.circle(18.5f, metaY + 7f, 2.5f, d.calColor(o))
     val meta = when (o.date) {
         s.today -> if (o.startMin <= s.nowMin) "jetzt · bis ${Fmt.time(o.endMin)}" else "${o.ev.calName} · ${Fmt.inMinutes(o.startMin - s.nowMin)}"
@@ -116,11 +118,11 @@ internal fun draw22f(d: Dc, s: Snap) {
     val big = 64f * k
     when {
         days > 0 -> {
-            d.text(days.toString(), 14f, 30f, big, p.acc, 300, lh = big, ls = -0.05f)
+            d.text(days.toString(), 14f, 30f, big, p.acc, 700, lh = big, ls = -0.05f)
             d.text(if (days == 1) "Tag bis" else "Tage bis", 16f, 30f + big + 2f, 13f, p.mute, 400, lh = 16f)
         }
-        days == 0 -> d.text("Heute", 14f, 36f, 44f * k, p.acc, 300, lh = 50f * k, ls = -0.04f)
-        else -> d.text("Vorbei", 14f, 36f, 40f * k, p.mute, 300, lh = 46f * k, ls = -0.03f)
+        days == 0 -> d.text("Heute", 14f, 36f, 44f * k, p.acc, 700, lh = 50f * k, ls = -0.04f)
+        else -> d.text("Vorbei", 14f, 36f, 40f * k, p.mute, 700, lh = 46f * k, ls = -0.03f)
     }
     d.text(s.cfg.cdName, 16f, 30f + big + 18f, 17f, p.fg, 500, lh = 20f, maxW = d.w - 32f)
     d.text(Fmt.date(s.cfg.cdDate), 16f, d.h - 14f - 13f, 11f, p.mute, 400, lh = 13f)

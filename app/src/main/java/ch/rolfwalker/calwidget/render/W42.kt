@@ -7,7 +7,7 @@ internal fun draw42a(d: Dc, s: Snap) {
     val p = d.pal
     d.card()
     d.text(Fmt.WD_LONG[Fmt.dow(s.today)].uppercase(), 16f, 14f, 11f, p.red, 600, lh = 11f, ls = 0.09f)
-    d.text(s.today.dayOfMonth.toString(), 14f, 30f, 52f, p.fg, 400, lh = 52f, ls = -0.04f)
+    d.text(s.today.dayOfMonth.toString(), 14f, 30f, 52f, p.fg, 700, lh = 52f, ls = -0.04f)
     d.text("${Fmt.MON_SHORT[s.today.monthValue - 1]} ${s.today.year}", 16f, d.h - 12f - 13f, 11f, p.mute, 400, lh = 13f)
     d.line(92f, 10f, 92f, d.h - 10f, p.line)
 
@@ -109,7 +109,7 @@ internal fun draw42d(d: Dc, s: Snap) {
     d.card()
     val ym = s.month
     val mw = d.text(Fmt.MONTHS[ym.monthValue - 1], 14f, 10f, 12f, p.acc, 600, lh = 12f, maxW = 70f)
-    d.text(ym.year.toString(), 14f + mw + 4f, 10f, 10.5f, p.mute, 400, lh = 12f)
+    if (14f + mw + 4f + d.textW(ym.year.toString(), 10.5f) <= MINI_PREV_X - 2f) d.text(ym.year.toString(), 14f + mw + 4f, 10f, 10.5f, p.mute, 400, lh = 12f)
     // back / forward
     for ((x, dir) in listOf(MINI_PREV_X to -1, MINI_NEXT_X to 1)) {
         val cx = x + MINI_BTN / 2f

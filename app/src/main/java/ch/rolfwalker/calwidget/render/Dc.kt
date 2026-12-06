@@ -70,7 +70,7 @@ class Dc(val canvas: Canvas, val pal: Pal, val w: Float, val h: Float) {
 
     private fun prep(size: Float, weight: Int, color: Int, ls: Float) {
         tp.typeface = face(weight)
-        tp.textSize = size
+        tp.textSize = scaled(size)
         tp.letterSpacing = ls
         tp.color = color
         tp.fontFeatureSettings = "tnum"
@@ -119,5 +119,9 @@ class Dc(val canvas: Canvas, val pal: Pal, val w: Float, val h: Float) {
 
     companion object {
         const val RADIUS = 28f
+
+        /** All small and medium text is drawn larger than the mockups; the big numbers already are. */
+        const val TEXT_SCALE = 1.2f
+        fun scaled(size: Float) = if (size >= 30f) size else size * TEXT_SCALE
     }
 }

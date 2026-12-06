@@ -21,7 +21,7 @@ android {
         applicationId = "ch.rolfwalker.calwidget"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2026120601
+        versionCode = 2026120602
         versionName = "1.0.0"
     }
 
