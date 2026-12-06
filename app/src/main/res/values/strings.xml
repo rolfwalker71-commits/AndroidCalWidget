@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CalWidget</string>
+    <string name="nav_back">Zurück</string>
+    <string name="nav_forward">Weiter</string>
+    <string name="nav_new">Neuer Termin</string>
+    <string name="nav_menu">Einstellungen</string>
+    <string name="config_label">Widget einrichten</string>
+    <string name="w22a_label">Klassisch (2×2)</string>
+    <string name="w22a_desc">Wochentag in Rot, grosse Tageszahl und die nächsten Termine.</string>
+    <string name="w22b_label">Datum pur (2×2)</string>
+    <string name="w22b_desc">Nur Datum, Monat und Kalenderwoche.</string>
+    <string name="w22c_label">Monat (2×2)</string>
+    <string name="w22c_desc">Kompakter Monat, heute markiert.</string>
+    <string name="w22d_label">Nächster Termin (2×2)</string>
+    <string name="w22d_desc">Uhrzeit, Titel und Restzeit des nächsten Termins.</string>
+    <string name="w22e_label">Wochenband (2×2)</string>
+    <string name="w22e_desc">Sieben Tage mit Terminpunkten und die nächsten Termine.</string>
+    <string name="w22f_label">Countdown (2×2)</string>
+    <string name="w22f_desc">Tage bis zu einem Ereignis deiner Wahl.</string>
+    <string name="w42a_label">Agenda (4×2)</string>
+    <string name="w42a_desc">Datum links, heutige Termine rechts.</string>
+    <string name="w42b_label">Heute und Morgen (4×2)</string>
+    <string name="w42b_desc">Zwei Spalten mit je bis zu drei Terminen.</string>
+    <string name="w42c_label">Wochenstreifen (4×2)</string>
+    <string name="w42c_desc">Sieben Tage mit Terminpunkten und die nächsten Termine.</string>
+    <string name="w42d_label">Monat und Agenda (4×2)</string>
+    <string name="w42d_desc">Mini-Monat zum Blättern und die Termine des Tages.</string>
+    <string name="w44a_label">Monat und Agenda (4×4)</string>
+    <string name="w44a_desc">Monat mit Kalenderwochen, darunter die Termine des Tages.</string>
+    <string name="w44b_label">Agenda (4×4)</string>
+    <string name="w44b_desc">Termine nach Tagen gruppiert.</string>
+    <string name="w44c_label">3-Tage-Zeitraster (4×4)</string>
+    <string name="w44c_desc">Ganztägige Termine oben, darunter das Zeitraster.</string>
+    <string name="w44d_label">Monatsraster (4×4)</string>
+    <string name="w44d_desc">Der Monat als Raster mit Terminen in Kalenderfarbe.</string>
+</resources>

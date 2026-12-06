@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CalWidget Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Steuerleiste oben (Kalender, Design, Farbe), darunter je Widget-Grösse eine Galerie auf "Wallpaper"-Bühnen, am Ende Homescreen und App-Screens. */
+:root{
+  --h:260;
+  --bg:oklch(0.982 0.005 250);
+  --fg:oklch(0.22 0.02 255);
+  --mute:oklch(0.5 0.02 255);
+  --line:oklch(0.9 0.01 255);
+  --card:oklch(1 0 0);
+  --acc:oklch(0.5 0.17 var(--h));
+  --onacc:#fff;
+  --accsoft:oklch(0.93 0.04 var(--h));
+  --font-ui:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-w:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:oklch(0.18 0.01 255);--fg:oklch(0.95 0.01 255);--mute:oklch(0.72 0.02 255);--line:oklch(0.3 0.015 255);
+    --card:oklch(0.23 0.015 255);--acc:oklch(0.78 0.12 var(--h));--onacc:oklch(0.2 0.04 var(--h));--accsoft:oklch(0.32 0.05 var(--h));
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:oklch(0.18 0.01 255);--fg:oklch(0.95 0.01 255);--mute:oklch(0.72 0.02 255);--line:oklch(0.3 0.015 255);
+  --card:oklch(0.23 0.015 255);--acc:oklch(0.78 0.12 var(--h));--onacc:oklch(0.2 0.04 var(--h));--accsoft:oklch(0.32 0.05 var(--h));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font-ui);
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,44px)/1.05 var(--font-ui);letter-spacing:-.02em;margin:40px 0 8px;text-wrap:balance}
+h2{font:600 22px/1.2 var(--font-ui);letter-spacing:-.01em;margin:0}
+.sec-h small{font:500 13px var(--font-ui);color:var(--mute);margin-left:12px;letter-spacing:0}
+.lead{max-width:68ch;color:var(--mute);margin:0 0 20px}
+section{margin-top:52px}
+.sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 0;margin-bottom:6px}
+.sec-p{max-width:68ch;color:var(--mute);margin:0 0 18px;font-size:14px}
+
+/* Steuerleiste */
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-block:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:12px 28px;padding:12px 0;margin-top:20px}
+.grp{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.grp>label{font:600 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;
+  padding:6px 12px;font:500 13px var(--font-ui);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--kc)}
+.chip[aria-pressed="false"]{opacity:.55}
+.chip[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 2px var(--kc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;color:var(--fg);padding:6px 14px;font:500 13px var(--font-ui);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--onacc)}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);background:oklch(0.55 0.17 var(--sh));cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--fg)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Galerie */
+.gal{display:grid;gap:16px;align-items:start}
+.g22{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.g42,.g44{grid-template-columns:repeat(auto-fill,minmax(min(100%,368px),1fr))}
+figure{margin:0;min-width:0}
+.stage{display:flex;padding:20px;border-radius:20px;overflow-x:auto;min-height:100%}
+.stage>.w{flex:none;margin-inline:auto}
+figcaption{padding:10px 4px 0;font-size:13.5px;line-height:1.4}
+figcaption b{display:block;font-weight:600}
+figcaption span{color:var(--mute)}
+body[data-wt="light"] .stage,body[data-wt="light"] .phone-bg{background:
+  radial-gradient(120% 90% at 8% 0%,oklch(0.9 0.08 var(--h)),transparent 62%),
+  radial-gradient(90% 80% at 100% 100%,oklch(0.86 0.09 calc(var(--h) + 70)),transparent 60%),
+  oklch(0.93 0.035 var(--h))}
+body[data-wt="dark"] .stage,body[data-wt="dark"] .phone-bg{background:
+  radial-gradient(120% 90% at 8% 0%,oklch(0.38 0.1 var(--h)),transparent 62%),
+  radial-gradient(90% 80% at 100% 100%,oklch(0.33 0.1 calc(var(--h) + 70)),transparent 60%),
+  oklch(0.2 0.03 var(--h))}
+
+/* ===== Widget-Grundlagen (1 px = 1 dp) ===== */
+.w{
+  --k-priv:#2f6bdc;--k-work:#d1560a;--k-fam:#1c8c55;--k-bday:#a53fc7;--k-hol:#c7332b;
+  --w-bg:oklch(0.978 0.01 var(--h));--w-fg:oklch(0.22 0.02 var(--h));--w-mute:oklch(0.48 0.02 var(--h));
+  --w-acc:oklch(0.5 0.18 var(--h));--w-onacc:#fff;--w-accc:oklch(0.9 0.05 var(--h));
+  --w-line:oklch(0.88 0.015 var(--h));--w-surf:oklch(0.94 0.02 var(--h));--w-red:#d3302a;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;
+  background:var(--w-bg);color:var(--w-fg);font:400 13px/1.25 var(--font-w);
+  box-shadow:0 1px 2px #0003,0 8px 20px -8px #0004;font-variant-numeric:tabular-nums;
+}
+body[data-wt="dark"] .w{
+  --k-priv:#8db4ff;--k-work:#ffaa6b;--k-fam:#6fd69c;--k-bday:#dba2f2;--k-hol:#ff938b;
+  --w-bg:oklch(0.26 0.02 var(--h));--w-fg:oklch(0.94 0.008 var(--h));--w-mute:oklch(0.76 0.02 var(--h));
+  --w-acc:oklch(0.8 0.12 var(--h));--w-onacc:oklch(0.22 0.05 var(--h));--w-accc:oklch(0.4 0.08 var(--h));
+  --w-line:oklch(0.38 0.02 var(--h));--w-surf:oklch(0.31 0.02 var(--h));--w-red:#ff8a80;
+}
+.s22{width:160px;height:160px}
+.s42{width:328px;height:160px;flex-direction:row}
+.s44{width:328px;height:328px}
+.w .bar{display:block;flex:none;width:3px;border-radius:2px;background:var(--k);align-self:stretch}
+.w .dot{display:inline-block;flex:none;width:5px;height:5px;border-radius:50%;background:var(--k)}
+.w .tm{color:var(--w-mute)}
+.w .ttl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w .none{color:var(--w-mute);font-size:12px}
+.w .past{opacity:.45}
+.w .mi{display:flex;gap:6px;align-items:center;min-width:0;height:16px;font-size:11.5px}
+.w .lbl{font:600 10.5px/1 var(--font-w);letter-spacing:.08em;text-transform:uppercase;color:var(--w-mute)}
+.w .red{color:var(--w-red)}
+.w .btn{width:30px;height:30px;border-radius:50%;background:var(--w-surf);display:grid;place-items:center;color:var(--w-fg);font:400 18px/1 var(--font-w);flex:none}
+.w .btn.p{background:var(--w-acc);color:var(--w-onacc)}
+
+/* 2x2 A Klassisch */
+.s22.a{padding:14px 16px 12px}
+.s22.a .wd{font:600 12px/1 var(--font-w);letter-spacing:.09em;text-transform:uppercase;color:var(--w-red)}
+.s22.a .big{font:400 64px/1 var(--font-w);letter-spacing:-.045em;margin:4px 0 auto -2px}
+.s22.a .ml{display:grid;gap:4px}
+/* 2x2 B Datum pur */
+.s22.b{background:var(--w-acc);color:var(--w-onacc);padding:16px 16px 14px;justify-content:space-between}
+.s22.b .top{display:flex;justify-content:space-between;align-items:center;font:500 14px/1 var(--font-w)}
+.s22.b .pill{font:500 11px/1 var(--font-w);padding:4px 8px;border-radius:999px;background:color-mix(in oklch,var(--w-onacc) 18%,transparent)}
+.s22.b .big{font:300 92px/.82 var(--font-w);letter-spacing:-.06em;margin-left:-4px}
+.s22.b .sub{font:500 16px/1 var(--font-w);margin-top:8px}
+/* Mini-Monat */
+.mm{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.mm .wl{font:500 9px/14px var(--font-w);color:var(--w-mute);font-style:normal}
+.mm .dn{font:400 10.5px/17px var(--font-w);font-style:normal;width:17px;height:17px;margin:0 auto;border-radius:50%}
+.mm .dn.o{color:var(--w-mute);opacity:.5}
+.mm .dn.t{background:var(--w-acc);color:var(--w-onacc);font-weight:500}
+.s22.c{padding:10px 9px 8px}
+.s22.c .mh{display:flex;justify-content:space-between;align-items:baseline;padding:0 3px 4px;font:600 12px/1 var(--font-w);color:var(--w-acc)}
+.s22.c .mh span{font-weight:400;color:var(--w-mute);font-size:10.5px}
+/* 2x2 D Nächster Termin */
+.s22.d{padding:14px 16px 12px}
+.s22.d .big{font:400 36px/1.05 var(--font-w);letter-spacing:-.02em;color:var(--w-acc);margin-top:7px}
+.s22.d .t2{font:500 14px/1.2 var(--font-w);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s22.d .meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--w-mute);margin-top:6px}
+.s22.d .after{margin-top:auto;border-top:1px solid var(--w-line);padding-top:6px;font-size:11px;color:var(--w-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2x2 E Wochenband */
+.s22.e{padding:10px 8px 10px}
+.s22.e .eh{display:flex;justify-content:space-between;padding:0 4px 5px;font:600 11px/1 var(--font-w);color:var(--w-acc)}
+.s22.e .eh span{font-weight:400;color:var(--w-mute)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.wk .c{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0 4px;border-radius:10px}
+.wk .c b{font:400 9px/11px var(--font-w);color:var(--w-mute)}
+.wk .c u{text-decoration:none;font:500 12px/16px var(--font-w)}
+.wk .c .ds{display:flex;gap:2px;height:4px}
+.wk .c .ds i{width:4px;height:4px;border-radius:50%;background:var(--k)}
+.wk .c.t{background:var(--w-acc);color:var(--w-onacc)}
+.wk .c.t b{color:var(--w-onacc);opacity:.85}
+.s22.e .ml{display:grid;gap:3px;padding:7px 4px 0}
+/* 2x2 F Countdown */
+.s22.f{padding:14px 16px;background:linear-gradient(160deg,var(--w-accc),var(--w-bg) 85%)}
+.s22.f .big{font:300 64px/1 var(--font-w);letter-spacing:-.05em;color:var(--w-acc);margin:6px 0 2px -2px}
+.s22.f .u{font:400 13px/1.2 var(--font-w);color:var(--w-mute)}
+.s22.f .nm{font:500 17px/1.2 var(--font-w);margin-top:1px}
+.s22.f .dt{font-size:11px;color:var(--w-mute);margin-top:auto}
+
+/* 4x2 A Agenda */
+.s42.a .dcol{width:92px;flex:none;padding:14px 0 12px 16px;display:flex;flex-direction:column}
+.s42.a .wd{font:600 11px/1 var(--font-w);letter-spacing:.09em;text-transform:uppercase;color:var(--w-red)}
+.s42.a .big{font:400 52px/1 var(--font-w);letter-spacing:-.04em;margin:5px 0 auto -2px}
+.s42.a .mo{font-size:11px;color:var(--w-mute)}
+.s42.a .list{flex:1;min-width:0;padding:0 14px 0 12px;border-left:1px solid var(--w-line);margin:10px 0;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.s42.a .rw{display:flex;align-items:center;gap:8px;height:25px;font-size:13px;min-width:0}
+.s42.a .rw .bar{height:18px;align-self:center}
+.s42.a .rw .tm{font-size:11px;margin-left:auto;padding-left:6px;white-space:nowrap}
+.s42.a .more{font-size:11px;color:var(--w-mute);padding-left:11px;margin-top:2px}
+/* 4x2 B Heute & Morgen */
+.s42.b{padding:14px 16px 10px;gap:14px}
+.s42.b .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.s42.b .col+.col{border-left:1px solid var(--w-line);padding-left:14px}
+.s42.b .ch{display:flex;justify-content:space-between;align-items:baseline;height:14px}
+.s42.b .ch span{font-size:11px;color:var(--w-mute)}
+.s42.b .it{display:flex;gap:7px;min-width:0}
+.s42.b .it .bar{align-self:stretch}
+.s42.b .it div{min-width:0;line-height:1.2}
+.s42.b .it small{display:block;font-size:10.5px;color:var(--w-mute)}
+.s42.b .it .ttl{font-size:12.5px;font-weight:500}
+/* 4x2 C Wochenstreifen */
+.s42.c{padding:12px 12px 10px;gap:10px;flex-direction:column}
+.s42.c .wk .c{padding:6px 0 6px;border-radius:16px;gap:2px}
+.s42.c .wk .c b{font-size:10px;line-height:12px}
+.s42.c .wk .c u{font-size:17px;line-height:22px;font-weight:500}
+.s42.c .wk{gap:3px}
+.s42.c .gr2{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding:0 4px}
+.s42.c .it{display:flex;gap:7px;min-width:0;height:28px}
+.s42.c .it div{min-width:0;line-height:1.2}
+.s42.c .it small{display:block;font-size:10.5px;color:var(--w-mute)}
+.s42.c .it .ttl{font-size:12.5px;font-weight:500}
+/* 4x2 D Monat + Agenda */
+.s42.d .lm{width:158px;flex:none;padding:10px 8px 8px 10px;display:flex;flex-direction:column}
+.s42.d .mh{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 4px;font:600 12px/1 var(--font-w);color:var(--w-acc)}
+.s42.d .mh span{font-weight:400;color:var(--w-mute);font-size:10.5px}
+.s42.d .mh{align-items:center;margin-top:-4px;padding-bottom:2px}
+.s42.d .mh em{font-style:normal}
+.s42.d .mh em span{margin-left:3px}
+.s42.d .mh .nv{display:flex;gap:2px}
+.s42.d .mh .nv i{width:22px;height:22px;border-radius:50%;background:var(--w-surf);display:grid;place-items:center;font:400 15px/1 var(--font-w);font-style:normal;color:var(--w-fg)}
+.s42.d .mm .dn{font-size:10px;line-height:16px;width:16px;height:16px}
+.s42.d .rm{flex:1;min-width:0;border-left:1px solid var(--w-line);margin:12px 0;padding:0 14px 0 12px;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.s42.d .rm .lbl{margin:3px 0 1px}
+.s42.d .rm .mi{height:17px}
+
+/* 4x4 gemeinsam */
+.s44 .hd{display:flex;align-items:center;gap:8px;padding:12px 12px 6px 16px}
+.s44 .h1{font:500 17px/1 var(--font-w);flex:1}
+/* 4x4 A Monat + Agenda */
+.s44.a .mg{display:grid;grid-template-columns:20px repeat(7,1fr);padding:0 10px 0 8px}
+.s44.a .mg .wl,.s44.a .mg .kw{font:500 9.5px/18px var(--font-w);color:var(--w-mute);text-align:center;font-style:normal}
+.s44.a .mg .kw{font-size:9px;line-height:28px;opacity:.8}
+.s44.a .cell{height:28px;display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:1px}
+.s44.a .cell u{text-decoration:none;font:400 11.5px/20px var(--font-w);width:20px;height:20px;text-align:center;border-radius:50%}
+.s44.a .cell.o u{color:var(--w-mute);opacity:.55}
+.s44.a .cell.t u{background:var(--w-acc);color:var(--w-onacc);font-weight:500}
+.s44.a .cell .ds{display:flex;gap:2px;height:4px}
+.s44.a .cell .ds i{width:4px;height:4px;border-radius:50%;background:var(--k)}
+.s44.a .dl{margin:6px 12px 0;border-top:1px solid var(--w-line);padding-top:8px;display:flex;flex-direction:column;gap:3px}
+.s44.a .dl .dh{display:flex;justify-content:space-between;font:600 12px/1 var(--font-w);margin-bottom:3px}
+.s44.a .dl .dh span{font-weight:400;color:var(--w-mute)}
+.s44.a .dl .mi{height:21px;font-size:12.5px}
+.s44.a .dl .mi .bar{height:15px;align-self:center}
+.s44.a .dl .mi .tm{margin-left:auto;font-size:11px}
+/* 4x4 B Agenda */
+.s44.b .ag{padding:0 16px;display:flex;flex-direction:column}
+.s44.b .gh{display:flex;align-items:baseline;gap:8px;padding:7px 0 3px;font:600 11px/1 var(--font-w);letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--w-line);margin-bottom:3px}
+.s44.b .gh span{font-weight:400;letter-spacing:0;text-transform:none;color:var(--w-mute);font-size:11px}
+.s44.b .gh.t{color:var(--w-red)}
+.s44.b .rw{display:flex;align-items:center;gap:8px;height:22px;font-size:13px;min-width:0}
+.s44.b .rw .bar{height:16px;align-self:center}
+.s44.b .rw .tm{width:38px;flex:none;font-size:11.5px}
+.s44.b .more{font-size:11px;color:var(--w-mute);padding:1px 0 0 11px}
+/* 4x4 C 3 Tage */
+.s44.c{padding-bottom:10px}
+.s44.c .hd{padding:12px 12px 4px 16px}
+.s44.c .row3{display:grid;grid-template-columns:30px repeat(3,1fr);padding:0 12px 0 6px}
+.s44.c .dhd{height:34px;align-items:center}
+.s44.c .dhd div{text-align:center;font:500 10px/1 var(--font-w);color:var(--w-mute);text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+.s44.c .dhd div u{display:inline-grid;place-items:center;text-decoration:none;font:500 15px/1 var(--font-w);color:var(--w-fg);width:26px;height:26px;border-radius:50%;margin-top:2px;letter-spacing:0}
+.s44.c .dhd div.t{color:var(--w-acc)}
+.s44.c .dhd div.t u{background:var(--w-acc);color:var(--w-onacc)}
+.s44.c .ad{height:20px;align-items:center}
+.s44.c .ad div{padding:0 2px;min-width:0}
+.s44.c .chip2{display:block;height:16px;border-radius:4px;padding:0 5px;font:500 9.5px/16px var(--font-w);color:var(--w-bg);background:var(--k);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s44.c .gr3{position:relative;height:208px;margin-top:2px}
+.s44.c .hr{position:absolute;left:0;width:30px;text-align:right;padding-right:5px;font:400 9px/10px var(--font-w);color:var(--w-mute)}
+.s44.c .cl{position:relative;height:208px;border-left:1px solid var(--w-line);background-image:repeating-linear-gradient(to bottom,var(--w-line) 0 1px,transparent 1px 16px)}
+.s44.c .ev{position:absolute;left:2px;right:2px;border-radius:4px;padding:1px 4px;font:500 9.5px/12px var(--font-w);color:var(--w-bg);background:var(--k);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.s44.c .ev.past{opacity:.5}
+.s44.c .now{position:absolute;left:-3px;right:0;height:2px;background:var(--w-red);z-index:2}
+.s44.c .now::before{content:"";position:absolute;left:0;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--w-red)}
+/* 4x4 D Monatsraster */
+.s44.d .mg2{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px}
+.s44.d .mg2 .wl{font:500 9.5px/16px var(--font-w);color:var(--w-mute);text-align:center;text-transform:uppercase;letter-spacing:.05em;font-style:normal}
+.s44.d .c2{height:49px;border-top:1px solid var(--w-line);padding:3px 1px 0;min-width:0;display:flex;flex-direction:column;gap:1.5px}
+.s44.d .c2 u{text-decoration:none;font:400 10.5px/16px var(--font-w);align-self:center;width:16px;height:16px;text-align:center;border-radius:50%}
+.s44.d .c2.o u{color:var(--w-mute);opacity:.55}
+.s44.d .c2.t u{background:var(--w-acc);color:var(--w-onacc);font-weight:500}
+.s44.d .c2 em{display:block;font:500 8.5px/11px var(--font-w);font-style:normal;height:11px;border-radius:3px;padding:0 3px;color:var(--w-bg);background:var(--k);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s44.d .c2 s{text-decoration:none;font:400 8.5px/10px var(--font-w);color:var(--w-mute);padding-left:3px}
+.s44.d .c2.o em{opacity:.55}
+
+/* ===== Telefon-Rahmen ===== */
+.phones{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.scroll-x{overflow-x:auto;max-width:100%}
+.phone{width:300px;flex:none;border-radius:36px;border:7px solid oklch(0.2 0.01 255);background:var(--card);overflow:hidden;position:relative;color:var(--fg);box-shadow:0 20px 40px -20px #0006}
+.phone.home{width:388px;border-width:7px}
+.phone .sb{display:flex;justify-content:space-between;align-items:center;padding:8px 22px 4px;font:500 12px/1 var(--font-ui)}
+.phone .sb svg{width:14px;height:14px;fill:currentColor;margin-left:4px}
+.phone .sb span:last-child{display:flex;align-items:center}
+.phone-bg{padding:0 0 18px}
+body[data-wt="light"] .home .phone-bg{--hc:oklch(0.25 0.03 var(--h));--hg:#ffffffb0}
+body[data-wt="dark"] .home .phone-bg{--hc:oklch(0.95 0.01 var(--h));--hg:#00000066}
+.home .phone-bg{color:var(--hc)}
+.home .glance{padding:20px 30px 14px;font:400 18px/1.2 var(--font-ui)}
+.home .glance small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.home .wgrid{display:grid;gap:8px;justify-content:center}
+.home .wrow{display:flex;gap:8px;justify-content:center}
+.home .apps{display:flex;justify-content:space-between;padding:18px 30px 0}
+.home .ic{width:54px;height:54px;border-radius:18px;background:oklch(0.72 0.12 calc(var(--h) + var(--o)));box-shadow:0 2px 6px #0003}
+.home .dock{margin:18px 14px 0;padding:12px 16px;border-radius:30px;display:flex;justify-content:space-between;background:var(--hg)}
+.home .search{margin:12px 14px 0;height:46px;border-radius:999px;background:var(--hg);display:flex;align-items:center;padding:0 18px;font-size:14px}
+.app{min-height:560px;display:flex;flex-direction:column}
+.app .bar2{padding:10px 18px 14px}
+.app .bar2 .bk{font-size:22px;line-height:1;display:block;margin-bottom:14px;color:var(--mute)}
+.app .bar2 h3{font:500 26px/1.1 var(--font-ui);margin:0;letter-spacing:-.01em}
+.app .body{padding:0 0 18px;display:flex;flex-direction:column;flex:1}
+.app .sech{padding:14px 18px 6px;font:600 12px/1 var(--font-ui);color:var(--acc)}
+.app .li{display:flex;align-items:center;gap:14px;padding:9px 18px;min-height:52px}
+.app .li .tx{flex:1;min-width:0;line-height:1.25}
+.app .li .tx small{display:block;color:var(--mute);font-size:12.5px}
+.app .cb{width:22px;height:22px;border-radius:6px;border:2px solid var(--kc);display:grid;place-items:center;background:transparent;padding:0;cursor:pointer;flex:none}
+.app .cb[aria-pressed="true"]{background:var(--kc)}
+.app .cb[aria-pressed="true"]::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.app .note{margin:auto 18px 0;padding:12px 14px;border-radius:14px;background:var(--accsoft);font-size:13px;color:var(--fg)}
+.app .pv{display:flex;justify-content:center;padding:6px 18px 14px}
+.app .pv .stage{padding:18px;border-radius:20px;width:100%}
+.app .opts{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 8px}
+.app .opts .o{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12.5px var(--font-ui)}
+.app .opts .o.on{background:var(--accsoft);border-color:var(--acc);color:var(--fg)}
+.app .slider{margin:6px 18px 4px;height:4px;border-radius:2px;background:var(--line);position:relative}
+.app .slider i{position:absolute;left:0;top:0;bottom:0;width:70%;border-radius:2px;background:var(--acc)}
+.app .slider i::after{content:"";position:absolute;right:-8px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--acc)}
+.app .fab{margin:16px 18px 0;height:48px;border-radius:24px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:500 14px var(--font-ui)}
+.app .fab.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.app .prog{margin:10px 18px 0;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.app .prog i{display:block;height:100%;width:62%;background:var(--acc)}
+.app .meta{padding:0 18px;font-size:12.5px;color:var(--mute)}
+.app ul.rn{margin:6px 0 0;padding:0 18px 0 36px;font-size:13.5px;line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--accsoft);font:600 11px var(--font-ui);color:var(--fg)}
+footer{margin-top:56px;color:var(--mute);font-size:13px;max-width:68ch}
+@media (max-width:700px){.ctl{position:static}}
+@media (prefers-reduced-motion:no-preference){.chip,.seg button,.sw{transition:opacity .15s,box-shadow .15s}}
+</style>
+</head>
+<body data-wt="light">
+<div class="wrap">
+  <h1>CalWidget: so sehen die Widgets aus</h1>
+  <p class="lead">Mockups mit Beispieldaten vom 06.12.2026 13:10. Alle Grössen sind in dp gezeichnet: 2 × 2 = 160 × 160, 4 × 2 = 328 × 160, 4 × 4 = 328 × 328. Kalender, Hell/Dunkel und Farbe lassen sich hier umschalten, genau wie später in der App.</p>
+
+  <div class="ctl" id="ctl"></div>
+
+  <section>
+    <div class="sec-h"><h2>2 × 2</h2><small>6 Varianten</small></div>
+    <p class="sec-p">Die kleinen Widgets für den Alltag: Datum auf einen Blick, mit oder ohne Termine.</p>
+    <div class="gal g22" id="g22"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>4 × 2</h2><small>4 Varianten</small></div>
+    <p class="sec-p">Breit und niedrig: Agenda, Heute und Morgen, Wochenstreifen oder Monat mit Terminliste.</p>
+    <div class="gal g42" id="g42"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>4 × 4</h2><small>4 Varianten</small></div>
+    <p class="sec-p">Die grossen Widgets ersetzen die Kalender-App für den Überblick: Monat, Agenda, Zeitraster, Monatsraster mit Terminen.</p>
+    <div class="gal g44" id="g44"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Auf dem Homescreen</h2></div>
+    <p class="sec-p">So wirken die Widgets im Verbund, hier 4 × 2 Agenda mit 2 × 2 Klassisch und Monat darunter.</p>
+    <div class="scroll-x"><div id="home"></div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>In der App</h2></div>
+    <p class="sec-p">Die App selbst bleibt schlank: Kalender wählen, Widget einrichten, Updates über GitHub. Die Häkchen unten wirken auf alle Widgets oben.</p>
+    <div class="phones" id="screens"></div>
+  </section>
+
+  <footer>Alle Termine sind erfundene Beispiele. Die Kalenderfarben stammen später aus den echten Kalendern des Geräts (Google, Exchange, lokal). Zeiten im 24-Stunden-Format, Wochenstart Montag.</footer>
+</div>
+
+<script>
+/* ---------- Daten ---------- */
+const NOW='13:10', NOWMIN=13*60+10;
+const CAL={priv:'Privat',work:'Arbeit',fam:'Familie',bday:'Geburtstage',hol:'Feiertage & Brauchtum'};
+const CALSHORT={priv:'Privat',work:'Arbeit',fam:'Familie',bday:'Geburtstage',hol:'Feiertage'};
+const ACCT={priv:'Google-Konto',fam:'Google-Konto',bday:'Google-Konto',hol:'Google-Konto',work:'Geschäftskonto (Exchange)'};
+const CKEYS=['priv','work','fam','bday','hol'];
+const CCOL={priv:'#2f6bdc',work:'#d1560a',fam:'#1c8c55',bday:'#a53fc7',hol:'#c7332b'};
+const HUES=[['Blau',260],['Grün',155],['Koralle',25],['Violett',315]];
+
+const DET={
+ 6:[{t:'Samichlaus',c:'hol',all:1},{t:'Brunch bei Mama',sh:'Brunch',c:'fam',s:'10:30',e:'12:30'},{t:'Wanderung Uetliberg',sh:'Wanderung',c:'priv',s:'14:00',e:'16:30'},{t:'Wochenplanung',sh:'Planung',c:'work',s:'20:00',e:'20:30'}],
+ 7:[{t:'Daily Stand-up',sh:'Stand-up',c:'work',s:'08:30',e:'08:45'},{t:'Kundentermin Meier AG',sh:'Meier AG',c:'work',s:'09:00',e:'10:30'},{t:'Mittag mit Sandra',sh:'Mittag',c:'priv',s:'12:15',e:'13:15'},{t:'Zahnarzt',c:'priv',s:'14:30',e:'15:30'},{t:'Elternabend',c:'fam',s:'19:30',e:'21:00'}],
+ 8:[{t:'Mariä Empfängnis',sh:'Mariä Empf.',c:'hol',all:1},{t:'Sprint Review',sh:'Review',c:'work',s:'10:00',e:'11:30'},{t:'Fitness',c:'priv',s:'18:00',e:'19:00'}],
+ 9:[{t:'Geburtstag Tante Ursula',sh:'Tante Ursula',c:'bday',all:1},{t:'Reise nach Bern',sh:'Bern',c:'work',s:'07:45',e:'09:15'}],
+ 10:[{t:'Teamlunch',c:'work',s:'12:00',e:'13:30'}],
+ 11:[{t:'Firmen-Weihnachtsessen',sh:'Weihnachtsessen',c:'work',s:'18:30',e:'22:00'}],
+ 12:[{t:'Weihnachtsmarkt Basel',sh:'Chlausmarkt',c:'fam',s:'15:00',e:'19:00'}]
+};
+const MON={
+ '12-1':[{t:'Retro',c:'work'}],'12-3':[{t:'Yoga',c:'priv'}],'12-4':[{t:'Pizza-Abend',c:'fam'}],'12-5':[{t:'Markt',c:'priv'}],
+ '12-14':[{t:'Fitness',c:'priv'}],'12-15':[{t:'Review',c:'work'}],'12-16':[{t:'Offerte',c:'work'}],'12-17':[{t:'Yoga',c:'priv'}],
+ '12-18':[{t:'Firmen-Apéro',c:'work'}],'12-19':[{t:'Geschenke',c:'priv'}],'12-20':[{t:'4. Advent',c:'hol'},{t:'Backen',c:'fam'}],
+ '12-21':[{t:'Winteranfang',c:'hol'}],'12-23':[{t:'Christbaum',c:'fam'}],'12-24':[{t:'Heiligabend',c:'hol'},{t:'Familie',c:'fam'}],
+ '12-25':[{t:'Weihnachten',c:'hol'}],'12-26':[{t:'Stephanstag',c:'hol'}],'12-31':[{t:'Silvester',c:'hol'},{t:'Party',c:'priv'}],
+ '1-1':[{t:'Neujahr',c:'hol'}],'1-2':[{t:'Berchtoldstag',c:'hol'}]
+};
+
+/* ---------- Zustand ---------- */
+const state={on:new Set(CKEYS),wt:'light',h:260};
+try{const s=JSON.parse(localStorage.getItem('calwidget-mock')||'null');
+  if(s){state.on=new Set(s.on.filter(k=>CKEYS.includes(k)));state.wt=s.wt==='dark'?'dark':'light';state.h=Number(s.h)||260}}catch(e){}
+function save(){try{localStorage.setItem('calwidget-mock',JSON.stringify({on:[...state.on],wt:state.wt,h:state.h}))}catch(e){}}
+
+/* ---------- Helfer ---------- */
+const act=e=>state.on.has(e.c);
+const dayEv=d=>(DET[d]||[]).filter(act);
+const monEv=(m,d)=>((m===12&&DET[d])?DET[d]:(MON[m+'-'+d]||[])).filter(act);
+const bar=c=>`<i class="bar" style="--k:var(--k-${c})"></i>`;
+const dot=c=>`<i class="dot" style="--k:var(--k-${c})"></i>`;
+const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const WL=['M','D','M','D','F','S','S'];
+const WEEKS=[];{let d=new Date(2026,10,30);for(let w=0;w<5;w++){const r={kw:49+w,days:[]};for(let i=0;i<7;i++){r.days.push({d:d.getDate(),m:d.getMonth()+1,o:d.getMonth()!==11,t:d.getMonth()===11&&d.getDate()===6});d.setDate(d.getDate()+1)}WEEKS.push(r)}}
+const uniq=(m,d,n=3)=>[...new Set(monEv(m,d).map(e=>e.c))].slice(0,n);
+const dsHtml=(m,d)=>`<span class="ds">${uniq(m,d).map(c=>`<i style="--k:var(--k-${c})"></i>`).join('')}</span>`;
+const tmOf=e=>e.all?'ganztägig':e.s;
+const mini=()=>`<div class="mm">${WL.map(x=>`<i class="wl">${x}</i>`).join('')}${WEEKS.map(w=>w.days.map(x=>`<i class="dn${x.o?' o':''}${x.t?' t':''}">${x.d}</i>`).join('')).join('')}</div>`;
+const none='<div class="none">Keine Termine</div>';
+/* Rollende Woche ab heute (Wochenstart wählbar: ab heute oder Montag) */
+const ROLL=[...Array(7)].map((_,i)=>{const d=new Date(2026,11,6+i);return{d:d.getDate(),m:d.getMonth()+1,l:WL[(d.getDay()+6)%7],t:i===0}});
+
+/* ---------- 2 x 2 ---------- */
+function w22a(){
+  const up=dayEv(6).filter(e=>e.all||e.e>=NOW).slice(0,2);
+  return `<div class="w s22 a"><div class="wd">Sonntag</div><div class="big">6</div><div class="ml">${
+    up.length?up.map(e=>`<div class="mi">${bar(e.c)}<span class="ttl">${e.all?'':`<span class="tm">${e.s}</span> `}${e.t}</span></div>`).join(''):none}</div></div>`;
+}
+function w22b(){
+  return `<div class="w s22 b"><div class="top"><span>Dezember</span><span class="pill">KW 49</span></div><div><div class="big">6</div><div class="sub">Sonntag</div></div></div>`;
+}
+function w22c(){
+  return `<div class="w s22 c"><div class="mh">Dezember<span>2026</span></div>${mini()}</div>`;
+}
+function w22d(){
+  let list=dayEv(6).filter(e=>!e.all&&e.s>NOW),day='';
+  if(!list.length){list=dayEv(7).filter(e=>!e.all);day='Morgen, '}
+  const n=list[0];
+  if(!n)return `<div class="w s22 d"><div class="lbl">Nächster Termin</div><div class="none" style="margin-top:14px">Nichts mehr geplant</div></div>`;
+  const rest=day?`${day}`:`in ${mins(n.s)-NOWMIN} Min`;
+  const after=list[1];
+  return `<div class="w s22 d"><div class="lbl">Nächster Termin</div><div class="big">${n.s}</div><div class="t2">${n.t}</div>
+    <div class="meta">${dot(n.c)}<span>${day?day+'· ':''}${CALSHORT[n.c]}${day?'':' · '+rest}</span></div>
+    ${after?`<div class="after">Danach ${after.s} ${after.sh||after.t}</div>`:''}</div>`;
+}
+function w22e(){
+  const up=dayEv(6).filter(e=>!e.all&&e.e>=NOW).slice(0,2);
+  return `<div class="w s22 e"><div class="eh">Dezember<span>KW 49–50</span></div><div class="wk">${ROLL.map(x=>
+    `<div class="c${x.t?' t':''}"><b>${x.l}</b><u>${x.d}</u>${dsHtml(x.m,x.d)}</div>`).join('')}</div>
+    <div class="ml">${up.length?up.map(e=>`<div class="mi">${bar(e.c)}<span class="ttl"><span class="tm">${e.s}</span> ${e.sh||e.t}</span></div>`).join(''):none}</div></div>`;
+}
+function w22f(){
+  return `<div class="w s22 f"><div class="lbl">Countdown</div><div class="big">19</div><div class="u">Tage bis</div><div class="nm">Weihnachten</div><div class="dt">25.12.2026</div></div>`;
+}
+
+/* ---------- 4 x 2 ---------- */
+function w42a(){
+  const L=dayEv(6),show=L.slice(0,4),m=dayEv(7).length;
+  const rows=show.map(e=>`<div class="rw${!e.all&&e.e<NOW?' past':''}">${bar(e.c)}<span class="ttl">${e.t}</span><span class="tm">${e.all?'ganztägig':e.s}</span></div>`).join('');
+  return `<div class="w s42 a"><div class="dcol"><div class="wd">Sonntag</div><div class="big">6</div><div class="mo">Dez 2026</div></div>
+    <div class="list">${rows||none}${m?`<div class="more">Morgen: ${m} Termin${m>1?'e':''}</div>`:''}</div></div>`;
+}
+function colB(label,dateTxt,list,red){
+  return `<div class="col"><div class="ch"><span class="lbl${red?' red':''}">${label}</span><span>${dateTxt}</span></div>${
+    list.length?list.slice(0,3).map(e=>`<div class="it">${bar(e.c)}<div><small>${e.all?'ganztägig':e.s}</small><span class="ttl" style="display:block">${e.t}</span></div></div>`).join(''):`<div class="none">Keine Termine</div>`}</div>`;
+}
+function w42b(){
+  const t=dayEv(6).filter(e=>e.all||e.e>=NOW);
+  return `<div class="w s42 b">${colB('Heute','So 06.12.',t,true)}${colB('Morgen','Mo 07.12.',dayEv(7))}</div>`;
+}
+function w42c(){
+  const up=[...dayEv(6).filter(e=>!e.all&&e.e>=NOW),...dayEv(7)].slice(0,4);
+  return `<div class="w s42 c"><div class="wk">${ROLL.map(x=>`<div class="c${x.t?' t':''}"><b>${x.l}</b><u>${x.d}</u>${dsHtml(x.m,x.d)}</div>`).join('')}</div>
+    <div class="gr2">${up.length?up.map((e,i)=>`<div class="it">${bar(e.c)}<div><small>${i<2?'Heute':'Mo'} ${tmOf(e)}</small><span class="ttl" style="display:block">${e.t}</span></div></div>`).join(''):none}</div></div>`;
+}
+function w42d(){
+  const t=dayEv(6).filter(e=>e.all||e.e>=NOW).slice(0,2),m=dayEv(7).slice(0,2);
+  const mi=e=>`<div class="mi">${bar(e.c)}<span class="ttl">${e.all?'':`<span class="tm">${e.s}</span> `}${e.t}</span></div>`;
+  return `<div class="w s42 d"><div class="lm"><div class="mh"><em>Dezember <span>2026</span></em><span class="nv"><i>‹</i><i>›</i></span></div>${mini()}</div>
+   <div class="rm"><div class="lbl red">Heute</div>${t.length?t.map(mi).join(''):none}<div class="lbl">Morgen</div>${m.length?m.map(mi).join(''):none}</div></div>`;
+}
+
+/* ---------- 4 x 4 ---------- */
+function w44a(){
+  const L=dayEv(6).slice(0,3);
+  return `<div class="w s44 a"><div class="hd"><span class="h1">Dezember 2026</span><span class="btn">‹</span><span class="btn">›</span><span class="btn p">+</span></div>
+  <div class="mg"><i class="wl"></i>${WL.map(x=>`<i class="wl">${x}</i>`).join('')}${WEEKS.map(w=>`<i class="kw">${w.kw}</i>`+w.days.map(x=>
+    `<div class="cell${x.o?' o':''}${x.t?' t':''}"><u>${x.d}</u>${dsHtml(x.m,x.d)}</div>`).join('')).join('')}</div>
+  <div class="dl"><div class="dh">Sonntag, 06.12.2026<span>${dayEv(6).length} Termine</span></div>${
+    L.length?L.map(e=>`<div class="mi">${bar(e.c)}<span class="ttl">${e.t}</span><span class="tm">${tmOf(e)}</span></div>`).join(''):none}</div></div>`;
+}
+function grp(label,date,list,max,t){
+  const sh=list.slice(0,max),rest=list.length-sh.length;
+  return `<div class="gh${t?' t':''}">${label}<span>${date}</span></div>${
+    sh.length?sh.map(e=>`<div class="rw${!e.all&&e.e<NOW&&t?' past':''}">${bar(e.c)}<span class="tm">${e.all?'ganzt.':e.s}</span><span class="ttl">${e.t}</span></div>`).join(''):`<div class="rw"><span class="none">Keine Termine</span></div>`}${rest>0?`<div class="more">+ ${rest} weitere</div>`:''}`;
+}
+function w44b(){
+  const today=dayEv(6).filter(e=>e.all||e.e>=NOW);
+  return `<div class="w s44 b"><div class="hd"><span class="h1">Agenda</span><span class="btn">⋮</span><span class="btn p">+</span></div>
+   <div class="ag">${grp('Heute','So 06.12.',today,3,true)}${grp('Morgen','Mo 07.12.',dayEv(7),2)}${grp('Dienstag','Di 08.12.',dayEv(8),2)}</div></div>`;
+}
+const HPX=16,H0=8;
+const py=t=>{const [h,m]=t.split(':').map(Number);return (h+m/60-H0)*HPX};
+function w44c(){
+  const days=[[6,'So','t'],[7,'Mo',''],[8,'Di','']];
+  const ad=days.map(([d])=>{const a=dayEv(d).find(e=>e.all);return `<div>${a?`<span class="chip2" style="--k:var(--k-${a.c})">${a.sh||a.t}</span>`:''}</div>`}).join('');
+  const cols=days.map(([d,_,t])=>`<div class="cl">${dayEv(d).filter(e=>!e.all).map(e=>{
+    const top=py(e.s),h=Math.max(py(e.e)-top-1,10);
+    return `<div class="ev${t&&e.e<NOW?' past':''}" style="top:${top}px;height:${h}px;--k:var(--k-${e.c})">${h>=14?(e.sh||e.t):''}</div>`}).join('')}${t?`<div class="now" style="top:${py(NOW)-1}px"></div>`:''}</div>`).join('');
+  const hrs=[8,10,12,14,16,18,20].map(h=>`<span class="hr" style="top:${(h-H0)*HPX-5}px">${String(h).padStart(2,'0')}</span>`).join('');
+  return `<div class="w s44 c"><div class="hd"><span class="h1">Dezember 2026</span><span class="btn">‹</span><span class="btn">›</span><span class="btn p">+</span></div>
+   <div class="row3 dhd"><div></div>${days.map(([d,n,t])=>`<div class="${t}">${n}<br><u>${d}</u></div>`).join('')}</div>
+   <div class="row3 ad"><div></div>${ad}</div>
+   <div class="row3"><div class="gr3">${hrs}</div>${cols}</div></div>`;
+}
+function w44d(){
+  const hd=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<i class="wl">${x}</i>`).join('');
+  const cells=WEEKS.map(w=>w.days.map(x=>{
+    const ev=monEv(x.m,x.d),sh=ev.length>2?ev.slice(0,1):ev,rest=ev.length-sh.length;
+    return `<div class="c2${x.o?' o':''}${x.t?' t':''}"><u>${x.d}</u>${sh.map(e=>`<em style="--k:var(--k-${e.c})">${e.sh||e.t}</em>`).join('')}${rest>0?`<s>+${rest}</s>`:''}</div>`}).join('')).join('');
+  return `<div class="w s44 d"><div class="hd"><span class="h1">Dezember 2026</span><span class="btn">‹</span><span class="btn">›</span><span class="btn p">+</span></div>
+   <div class="mg2">${hd}${cells}</div></div>`;
+}
+
+/* ---------- Galerie-Definition ---------- */
+const S22=[
+ ['A · Klassisch','Wochentag in Rot, grosse Tageszahl, darunter die nächsten Termine. Angelehnt an das iOS-Standardwidget.',w22a],
+ ['B · Datum pur','Nur Datum auf Akzentfläche, mit Monat und Kalenderwoche. Ruhig und aus Distanz lesbar.',w22b],
+ ['C · Monat','Kompakter Monat, heute markiert. Die Woche beginnt am Montag.',w22c],
+ ['D · Nächster Termin','Uhrzeit gross, dazu Titel, Kalender und Restzeit. Danach folgt der übernächste Termin.',w22d],
+ ['E · Wochenband','Sieben Tage ab heute mit Punkten in den Kalenderfarben, darunter die nächsten Termine.',w22e],
+ ['F · Countdown','Tage bis zu einem Ereignis, das du in der App auswählst.',w22f]];
+const S42=[
+ ['A · Agenda','Datum links, heutige Termine rechts. Vergangene Termine sind abgedunkelt.',w42a],
+ ['B · Heute und Morgen','Zwei Spalten, je bis zu drei Termine mit Uhrzeit über dem Titel.',w42b],
+ ['C · Wochenstreifen','Sieben Tage mit Terminpunkten, darunter die nächsten vier Termine.',w42c],
+ ['D · Monat und Agenda','Mini-Monat links mit Knöpfen zum Vor- und Zurückblättern, Heute und Morgen rechts.',w42d]];
+const S44=[
+ ['A · Monat und Agenda','Monat mit Kalenderwochen und Terminpunkten, darunter die Termine des gewählten Tages.',w44a],
+ ['B · Agenda','Termine nach Tagen gruppiert, vergangene Termine des heutigen Tages blenden aus.',w44b],
+ ['C · 3-Tage-Zeitraster','Ganztägige Termine oben, darunter das Zeitraster mit roter Linie für die aktuelle Uhrzeit.',w44c],
+ ['D · Monatsraster','Der Monat als Raster, in jedem Tag die ersten zwei Termine mit Kalenderfarbe.',w44d]];
+
+const fig=([n,d,f])=>`<figure><div class="stage">${f()}</div><figcaption><b>${n}</b><span>${d}</span></figcaption></figure>`;
+
+/* ---------- Telefon-Ansichten ---------- */
+const sb=()=>`<div class="sb"><span>13:10</span><span><svg viewBox="0 0 24 24"><path d="M12 5C8 5 4.700 6.500 2 9l10 12L22 9c-2.700-2.500-6-4-10-4z"/></svg><svg viewBox="0 0 24 24"><path d="M17 4h-3V2h-4v2H7v18h10z"/></svg></span></div>`;
+function homeScreen(){
+  return `<div class="phone home"><div class="phone-bg">${sb()}
+    <div class="glance">So, 06.12.<small>Samichlaus · 4 Termine heute</small></div>
+    <div class="wgrid">${w42a()}<div class="wrow">${w22a()}${w22c()}</div></div>
+    <div class="apps">${[0,60,130,200].map(o=>`<div class="ic" style="--o:${o}"></div>`).join('')}</div>
+    <div class="dock">${[20,90,170,250].map(o=>`<div class="ic" style="--o:${o}"></div>`).join('')}</div>
+    <div class="search">Suchen</div></div></div>`;
+}
+function screenCals(){
+  const groups=[['Google-Konto',['priv','fam','bday','hol']],['Geschäftskonto (Exchange)',['work']]];
+  return `<div class="phone app">${sb()}<div class="bar2"><span class="bk">←</span><h3>Kalender wählen</h3></div><div class="body">${
+    groups.map(([g,ks])=>`<div class="sech">${g}</div>${ks.map(k=>`<div class="li"><button class="cb" data-cal="${k}" style="--kc:${CCOL[k]}" aria-label="${CAL[k]}" aria-pressed="${state.on.has(k)}"></button><div class="tx">${CAL[k]}${k==='hol'?'<small>Schweiz, inkl. Brauchtum</small>':''}</div></div>`).join('')}`).join('')}
+    <div class="note">Die Auswahl gilt für alle Widgets. Pro Widget lässt sie sich beim Einrichten überschreiben.</div></div></div>`;
+}
+function screenConfig(){
+  return `<div class="phone app">${sb()}<div class="bar2"><span class="bk">←</span><h3>Widget einrichten</h3></div><div class="body">
+    <div class="pv"><div class="stage">${w22a()}</div></div>
+    <div class="sech">Layout 2 × 2</div>
+    <div class="opts"><span class="o on">Klassisch</span><span class="o">Datum pur</span><span class="o">Monat</span><span class="o">Nächster Termin</span><span class="o">Wochenband</span><span class="o">Countdown</span></div>
+    <div class="sech">Kalender</div>
+    <div class="opts"><span class="o on">Alle gewählten</span><span class="o">Nur dieses Widget …</span></div>
+    <div class="sech">Design</div>
+    <div class="opts"><span class="o">Hell</span><span class="o">Dunkel</span><span class="o on">System</span><span class="o">Dynamisch</span></div>
+    <div class="sech">Hintergrund-Deckkraft</div><div class="slider"><i></i></div>
+    <div class="fab">Widget hinzufügen</div></div></div>`;
+}
+function screenUpdate(){
+  return `<div class="phone app">${sb()}<div class="bar2"><span class="bk">←</span><h3>Info und Update</h3></div><div class="body">
+    <div class="li"><div class="tx"><b>CalWidget</b><small>Installiert: 1.0.0 (1)</small></div></div>
+    <div class="li"><div class="tx"><span class="badge">Neu</span> <b>Version 1.1.0 verfügbar</b><small>Geprüft am 06.12.2026 13:05</small></div></div>
+    <ul class="rn"><li>3-Tage-Zeitraster im 4 × 4 Widget</li><li>Countdown-Widget</li><li>Kalenderfarben im Monatsraster</li></ul>
+    <div class="prog"><i></i></div><div class="meta" style="margin-top:6px">CalWidget-1.1.0-2.apk · 62 %</div>
+    <div class="fab">Herunterladen und installieren</div>
+    <div class="fab ghost">Jetzt prüfen</div>
+    <div class="meta" style="margin-top:auto;padding-top:16px">Quelle: github.com/rolfwalker71-commits/AndroidCalWidget</div></div></div>`;
+}
+
+/* ---------- Steuerleiste ---------- */
+function ctl(){
+  return `<div class="grp"><label>Kalender</label>${CKEYS.map(k=>`<button class="chip" data-cal="${k}" style="--kc:${CCOL[k]}" aria-pressed="${state.on.has(k)}"><i></i>${CALSHORT[k]}</button>`).join('')}</div>
+  <div class="grp"><label>Design</label><span class="seg"><button data-wt="light" aria-pressed="${state.wt==='light'}">Hell</button><button data-wt="dark" aria-pressed="${state.wt==='dark'}">Dunkel</button></span></div>
+  <div class="grp"><label>Farbe</label>${HUES.map(([n,h])=>`<button class="sw" data-hue="${h}" style="--sh:${h}" aria-label="${n}" aria-pressed="${state.h===h}"></button>`).join('')}</div>`;
+}
+
+function render(){
+  document.body.dataset.wt=state.wt;
+  document.documentElement.style.setProperty('--h',state.h);
+  document.getElementById('ctl').innerHTML=ctl();
+  document.getElementById('g22').innerHTML=S22.map(fig).join('');
+  document.getElementById('g42').innerHTML=S42.map(fig).join('');
+  document.getElementById('g44').innerHTML=S44.map(fig).join('');
+  document.getElementById('home').innerHTML=homeScreen();
+  document.getElementById('screens').innerHTML=screenCals()+screenConfig()+screenUpdate();
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.cal){const k=b.dataset.cal;state.on.has(k)?state.on.delete(k):state.on.add(k)}
+  else if(b.dataset.wt){state.wt=b.dataset.wt}
+  else if(b.dataset.hue){state.h=Number(b.dataset.hue)}
+  else return;
+  save();render();
+});
+render();
+</script>
+</body>
+</html>

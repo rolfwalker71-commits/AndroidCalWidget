@@ -1,0 +1,14 @@
+.DS_Store
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+keystore.properties
+*.apk
+apk/
+# signing: never commit
+*.jks
+*.keystore
+.claude/
